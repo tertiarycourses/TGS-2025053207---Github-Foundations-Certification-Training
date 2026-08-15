@@ -1,22 +1,12 @@
-# Labs Index
+# GitHub Foundations Labs
 
-Complete the labs in order. Each lab builds practical GitHub Foundations skills.
+Eight progressive labs aligned to the January 2026 GH-900 exam domains. Each lab is self-contained and includes detailed procedures plus starter and completed Excel evidence workbooks.
 
-| Lab | Title |
-| --- | --- |
-| [Lab 01](lab-01-github-account-repository-basics.md) | GitHub Account and Repository Basics |
-| [Lab 02](lab-02-git-clone-commit-push-markdown.md) | Git Clone, Commit, Push, and Markdown |
-| [Lab 03](lab-03-branches-pull-requests-code-review.md) | Branches, Pull Requests, and Code Review |
-| [Lab 04](lab-04-issues-labels-milestones-discussions.md) | Issues, Labels, Milestones, and Discussions |
-| [Lab 05](lab-05-github-projects-planning-tracking.md) | GitHub Projects, Planning, and Tracking |
-| [Lab 06](lab-06-security-privacy-administration.md) | Security, Privacy, and Administration |
-| [Lab 07](lab-07-github-pages-actions-packages.md) | GitHub Pages, Actions, and Packages Basics |
-| [Lab 08](lab-08-community-open-source-exam-review.md) | Community, Open Source, and Exam Review |
-
-## Lab Rules
-
-1. Do not commit secrets or personal data.
-2. Use a training repository.
-3. Record URLs and evidence after each lab.
-4. Ask before making public repositories.
-5. Keep issue, PR, and project examples clear and professional.
+- [Lab 01 — Create a GitHub Account and First Repository](lab-01-create-a-github-account-and-first-repository/README.md)
+- [Lab 02 — Clone, Commit and Maintain a Healthy Repository](lab-02-clone-commit-and-maintain-a-healthy-repository/README.md)
+- [Lab 03 — Branch, Pull Request and Code Review Workflow](lab-03-branch-pull-request-and-code-review-workflow/README.md)
+- [Lab 04 — Coordinate Work with Issues, Discussions and Pages](lab-04-coordinate-work-with-issues-discussions-and-pages/README.md)
+- [Lab 06 — Plan and Track a Release with GitHub Projects](lab-06-plan-and-track-a-release-with-github-projects/README.md)
+- [Lab 07 — Secure and Administer a Repository](lab-07-secure-and-administer-a-repository/README.md)
+- [Lab 05 — Automate and Develop with Actions, Codespaces and Copilot](lab-05-automate-and-develop-with-actions-codespaces-and-copilot/README.md)
+- [Lab 08 — Contribute to the Community and Prepare for GH-900](lab-08-contribute-to-the-community-and-prepare-for-gh-900/README.md)

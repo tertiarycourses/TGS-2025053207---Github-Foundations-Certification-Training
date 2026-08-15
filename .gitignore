@@ -1,0 +1,16 @@
+.env
+.env.*
+courseware/.env
+.claude/
+assessment/
+reference/
+courseware/build/
+courseware/archive/
+courseware/qa/
+courseware/assets/
+*.tmp
+~$*
+.DS_Store
+.playwright-mcp/
+__pycache__/
+*.pyc

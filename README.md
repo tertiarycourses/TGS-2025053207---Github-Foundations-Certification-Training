@@ -1,66 +1,69 @@
-# TGS-2025053207 - Github Foundations Certification Training
+# GitHub Foundations Certification Training
 
-> Course: Github Foundations Certification Training  
-> Course Code: TGS-2025053207  
-> Register here: https://www.tertiarycourses.com.sg/wsq-github-foundations-certification-training.html
+[![Course](https://img.shields.io/badge/WSQ-TGS--2025053207-1f6feb)](https://www.tertiarycourses.com.sg/wsq-github-foundations-certification-training.html)
+[![Exam](https://img.shields.io/badge/Exam-GH--900-7c3aed)](https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/)
+[![Labs](https://img.shields.io/badge/Labs-8-10b981)](labs/README.md)
 
-Hands-on GitHub Foundations labs for learners preparing for the GitHub Foundations certification. The labs cover Git and GitHub basics, repositories, commits, branches, issues, pull requests, Markdown, project management, GitHub Pages, Actions basics, privacy, security, administration, GitHub community, and modern development practices.
+Visual, exam-domain-aligned courseware for the two-day **GitHub Foundations Certification Training** course.
+
+- Course code: **TGS-2025053207**
+- Duration: **16 hours / 2 days**
+- Level: **Beginner**
+- Registration: [Tertiary Courses Singapore](https://www.tertiarycourses.com.sg/wsq-github-foundations-certification-training.html)
+- Practice exam: [GitHub Foundations Practice Exam](https://exams.tertiaryinfotech.com/practice-exams/github/github-foundations)
+
+## Preview
+
+![GitHub Foundations courseware cover](screenshot.png)
 
 ## Courseware
 
-| File | Description |
+| Resource | Description |
 | --- | --- |
-| [Learner Guide](LG-Github-Foundations-Certification-Training.md) | Detailed step-by-step guide for the full course. |
-| [Labs Index](labs/README.md) | Quick access to all hands-on labs. |
-| [Tools Reference](labs/tools.md) | Free tools, Git commands, Markdown examples, and GitHub references used in the labs. |
+| [PowerPoint deck](courseware/Github-Foundations-Certification-Training-v2.0.pptx) | 88-slide visual deck with editable PowerPoint charts and exam preparation. |
+| [Learner slide PDF](courseware/Github-Foundations-Certification-Training-v2.0.pdf) | Portable learner copy of the slide deck. |
+| [Learner Guide](LG-Github-Foundations-Certification-Training.md) | Detailed step-by-step procedures, evidence requirements and exam preparation. |
+| [Learner Guide PDF](courseware/LG-Github-Foundations-Certification-Training.pdf) | Formatted Learner Guide. |
+| [Lesson Plan PDF](courseware/LP-Github-Foundations-Certification-Training.pdf) | Two-day schedule aligned to the current slide map and labs. |
+| [Labs index](labs/README.md) | Eight self-contained lab folders with Excel evidence workbooks. |
+| [QA and alignment report](courseware/QA-ALIGNMENT-v2.0.md) | Source coverage, exam-domain, workbook, assessment and publication checks. |
 
-## How to Use
+## GH-900 domain alignment
 
-1. Open the learner guide first and review the account and repository safety checklist.
-2. Complete the labs in order because later collaboration labs reuse the repository created in earlier labs.
-3. Use a personal GitHub account or trainer-provided organization.
-4. Do not publish sensitive information, passwords, API keys, personal data, or confidential company content.
-5. Record screenshots, commands, URLs, pull request links, and project board changes in your lab journal.
+| Domain | Weighting | Labs |
+| --- | ---: | --- |
+| Understand Git and GitHub basics | 25–30% | 01 |
+| Work with GitHub repositories | 10–15% | 02 |
+| Collaborate using GitHub | 10–15% | 03–04 |
+| Apply modern development practices | 10–15% | 05 |
+| Manage projects with GitHub | 5–10% | 06 |
+| Understand privacy, security and administration | 10–15% | 07 |
+| Explore the GitHub community | 5–10% | 08 |
 
-## Lab Catalogue
+## Lab package
 
-### Git and GitHub Basics
+Each lab folder contains:
 
-| Lab | Title | Skills Practised |
-| --- | --- | --- |
-| [Lab 01](labs/lab-01-github-account-repository-basics.md) | GitHub Account and Repository Basics | GitHub UI, profiles, repository creation, README, visibility, stars/watch/forks |
-| [Lab 02](labs/lab-02-git-clone-commit-push-markdown.md) | Git Clone, Commit, Push, and Markdown | Git CLI, clone, status, add, commit, push, Markdown, history |
+- a detailed learner procedure;
+- an evidence checklist;
+- an Excel starter workbook;
+- an Excel completed example;
+- formula-driven completion and acceptance dashboards.
 
-### Collaboration and Project Management
+Lab 08 also includes a weighted GH-900 readiness chart to turn practice scores into revision priorities.
 
-| Lab | Title | Skills Practised |
-| --- | --- | --- |
-| [Lab 03](labs/lab-03-branches-pull-requests-code-review.md) | Branches, Pull Requests, and Code Review | Branching, pull requests, reviewers, comments, merge options |
-| [Lab 04](labs/lab-04-issues-labels-milestones-discussions.md) | Issues, Labels, Milestones, and Discussions | Issue templates, labels, assignments, milestones, discussions |
-| [Lab 05](labs/lab-05-github-projects-planning-tracking.md) | GitHub Projects, Planning, and Tracking | Project boards, fields, views, status tracking, linking work |
+## Safety
 
-### Security, Automation, Publishing, and Community
+Use a training repository unless the trainer approves another target. Never commit or record passwords, personal access tokens, private keys, recovery codes, API keys, personal data or confidential company content.
 
-| Lab | Title | Skills Practised |
-| --- | --- | --- |
-| [Lab 06](labs/lab-06-security-privacy-administration.md) | Security, Privacy, and Administration | 2FA, permissions, branch protection, secrets, security alerts, CODEOWNERS |
-| [Lab 07](labs/lab-07-github-pages-actions-packages.md) | GitHub Pages, Actions, and Packages Basics | Pages, workflow basics, badges, artifacts, packages concepts |
-| [Lab 08](labs/lab-08-community-open-source-exam-review.md) | Community, Open Source, and Exam Review | Licenses, code of conduct, contributing guide, forks, stars, certification review |
+## Sources
 
-## References
+- [Microsoft Learn GH-900 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-900)
+- [GitHub Foundations certification](https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/)
+- [GitHub Learn certifications](https://learn.github.com/certifications)
+- [GitHub Education Foundations experience](https://education.github.com/experiences/foundations_certificate)
+- [GitHub Docs](https://docs.github.com/)
 
-- GitHub Foundations certification: https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/?practice-assessment-type=certification
-- Course registration: https://www.tertiarycourses.com.sg/wsq-github-foundations-certification-training.html
-- GitHub Docs: https://docs.github.com/
-- Git documentation: https://git-scm.com/doc
+## Attribution
 
-## Free Tools Used
-
-- GitHub
-- Git
-- GitHub Desktop
-- Visual Studio Code
-- GitHub CLI where available
-- Markdown
-- GitHub Pages
-- GitHub Actions
+Courseware by [Tertiary Infotech Academy Pte Ltd](https://www.tertiaryinfotech.com/).
