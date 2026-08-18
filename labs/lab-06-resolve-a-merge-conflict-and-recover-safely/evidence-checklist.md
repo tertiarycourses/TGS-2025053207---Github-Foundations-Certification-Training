@@ -2,7 +2,8 @@
 
 - [ ] Conflict markers are removed
 - [ ] Merge completes without lost history
-- [ ] Recovery commands are distinguished
+- [ ] Reset variants are distinguished by effect
+- [ ] A discarded commit is recovered via reflog
 - [ ] Resolution and revert are evidenced
 
 - [ ] Excel Evidence Log has no blank required rows

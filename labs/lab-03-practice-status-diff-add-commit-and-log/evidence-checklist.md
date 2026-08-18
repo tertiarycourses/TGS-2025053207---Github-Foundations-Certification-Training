@@ -2,6 +2,7 @@
 
 - [ ] Three focused commits exist
 - [ ] Staged content was reviewed
+- [ ] Amend and stash effects are evidenced
 - [ ] History matches locally and remotely
 - [ ] Command log records actual outputs
 

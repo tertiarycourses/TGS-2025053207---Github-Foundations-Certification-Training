@@ -2,7 +2,8 @@
 
 - [ ] Feature work is isolated
 - [ ] Merge result is explained
-- [ ] Graph shows the expected pointers
+- [ ] Rebase safety rule is recorded
+- [ ] Annotated tag exists locally and on GitHub
 - [ ] Merged branch is safely deleted
 
 - [ ] Excel Evidence Log has no blank required rows

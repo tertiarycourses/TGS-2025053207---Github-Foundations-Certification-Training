@@ -10,7 +10,7 @@ Two contributors changed the same README sentence and Git cannot decide which ve
 
 ## Deliverable
 
-A resolved merge conflict plus a tested restore, unstage and revert decision record
+A resolved merge conflict plus a tested restore, unstage, reset, revert and reflog recovery decision record
 
 **Tools:** Git Bash or terminal, GitHub.com, GitHub Desktop conflict helper, text editor, Excel workbook
 
@@ -24,8 +24,11 @@ A resolved merge conflict plus a tested restore, unstage and revert decision rec
 6. Resolve the sentence deliberately, remove all markers, stage README.md and complete the merge commit.
 7. Push the resolved history and verify both original commits plus the resolution in the graph.
 8. Create a harmless unstaged edit and practise git restore; stage another harmless edit and practise git restore --staged.
-9. Create and push a harmless commit, then reverse it safely with git revert <commit> and push the revert.
-10. Record the conflict cause, resolution decision and why restore, restore --staged and revert affect different states.
+9. On a throwaway branch, make one local commit and undo it with git reset --soft HEAD~1; run git status and record that the change is still staged.
+10. Recommit it, then run git reset --hard HEAD~1 on that same throwaway branch and record that both the commit and the working-tree change are gone.
+11. Run git reflog, locate the SHA of the commit you just discarded, and recover it with git switch -c rescue <sha>; confirm the content is back.
+12. Create and push a harmless commit on main, then reverse it safely with git revert <commit> and push the revert.
+13. Record the conflict cause, resolution decision and a comparison of restore, restore --staged, reset --soft, reset --hard, revert and reflog by the state each one changes and whether the history was shared.
 
 ## Evidence workbook
 
@@ -35,7 +38,8 @@ Open `Lab-06-Evidence-Starter.xlsx` before you begin. Record every action, resul
 
 - [ ] Conflict markers are removed
 - [ ] Merge completes without lost history
-- [ ] Recovery commands are distinguished
+- [ ] Reset variants are distinguished by effect
+- [ ] A discarded commit is recovered via reflog
 - [ ] Resolution and revert are evidenced
 
 ## Completion evidence

@@ -1,7 +1,8 @@
 # Lab 08 Evidence Checklist
 
 - [ ] Issue is triaged
-- [ ] Discussion is categorised
+- [ ] Markdown features render as intended
+- [ ] Cross-links and @mentions resolve
 - [ ] Notification choice is justified
 - [ ] Pages URL resolves
 

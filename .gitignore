@@ -7,10 +7,14 @@ reference/
 courseware/build/
 courseware/archive/
 courseware/qa/
-courseware/assets/
+courseware/assets/*
+!courseware/assets/lab-workflows/
 *.tmp
 ~$*
 .DS_Store
 .playwright-mcp/
 __pycache__/
 *.pyc
+
+# Distribution archives (rebuildable — never pushed to GitHub)
+*.zip

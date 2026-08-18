@@ -1,6 +1,6 @@
 # GitHub Foundations Certification Training — Learner Guide
 
-**Course Code:** TGS-2025053207  |  **Version:** v2.1  |  **Release date:** 15 August 2026
+**Course Code:** TGS-2025053207  |  **Version:** v2.2  |  **Release date:** 18 August 2026
 
 ## Course learning outcomes
 
@@ -31,13 +31,18 @@ Never place passwords, personal access tokens, SSH private keys, recovery codes,
 
 ## Git command reference
 
-Use this cycle: inspect first, change deliberately, verify the next snapshot, then publish. Angle-bracket values are placeholders; replace them without typing the brackets.
+Use this cycle: inspect first, change deliberately, verify the next snapshot, then publish. Angle-bracket values are placeholders; replace them without typing the brackets. The same commands are printed on the two-page Git Command Cheatsheet PDF and summarised in the Git Command Cheat Sheet appendix of the slide deck.
+
+### Setup and snapshot
+
+Install, identify yourself, start a repository and record snapshots.
 
 | Command | Purpose |
 |---|---|
 | `git --version` | Verify that Git is installed and available. |
 | `git config --global user.name "Your Name"` | Set the author name used in new commits. |
 | `git config --global user.email "you@example.com"` | Set the author email used in new commits. |
+| `git config --global init.defaultBranch main` | Make main the initial branch of new repositories. |
 | `git init` | Create a new local Git repository in the current folder. |
 | `git clone <url>` | Copy a remote repository and configure origin. |
 | `git status -sb` | Show the branch plus concise working-tree and staging state. |
@@ -46,21 +51,85 @@ Use this cycle: inspect first, change deliberately, verify the next snapshot, th
 | `git add -p` | Select individual change hunks to stage. |
 | `git diff --staged` | Review exactly what the next commit will contain. |
 | `git commit -m "Message"` | Create a local snapshot with an outcome-based message. |
+| `git commit --amend` | Rewrite the most recent commit; only before it is shared. |
+| `git rm --cached <file>` | Stop tracking a file that .gitignore cannot hide retroactively. |
+
+### Inspect and investigate
+
+Read history, objects and line-level authorship.
+
+| Command | Purpose |
+|---|---|
 | `git log --oneline --graph --all --decorate` | Read compact history, branches and pointers. |
+| `git log --since="2 weeks" --author=<name>` | Filter history by time window and author. |
+| `git log -- <path>` | Show only the commits that touched one path. |
+| `git log -S"<text>"` | Find commits that added or removed a string. |
 | `git show HEAD` | Inspect the latest commit and its patch. |
+| `git cat-file -p <sha>` | Print a raw blob, tree, commit or tag object. |
+| `git blame <file>` | Show which commit and author last changed each line. |
+| `git diff <a>..<b>` | Compare any two commits, branches or tags. |
+
+### Branch, merge and rebase
+
+Isolate work and integrate it with the right strategy.
+
+| Command | Purpose |
+|---|---|
 | `git branch` | List local branches and identify the current branch. |
 | `git switch -c <branch>` | Create and switch to a focused branch. |
 | `git switch main` | Return to the main branch. |
+| `git switch -` | Jump back to the previously checked-out branch. |
 | `git merge <branch>` | Integrate a completed branch into the current branch. |
+| `git merge --no-ff <branch>` | Force a merge commit so the branch remains visible. |
+| `git rebase main` | Replay local commits on top of main; never on shared history. |
+| `git rebase --abort` | Cancel an in-progress rebase and restore the prior state. |
+| `git cherry-pick <commit>` | Copy one commit onto the current branch. |
 | `git branch -d <branch>` | Delete a branch only after Git confirms it is merged. |
+
+### Sync and remote
+
+Move history between the local repository and GitHub.
+
+| Command | Purpose |
+|---|---|
 | `git remote -v` | Inspect remote fetch and push endpoints. |
+| `git remote add upstream <url>` | Register the source repository of a fork. |
 | `git fetch origin` | Update remote-tracking references without changing working files. |
 | `git branch -vv` | Inspect upstream tracking plus ahead/behind information. |
+| `git log HEAD..origin/main --oneline` | List incoming commits before integrating them. |
 | `git pull --ff-only origin main` | Fetch and fast-forward without creating an unexpected merge commit. |
 | `git push -u origin <branch>` | Publish a branch and establish its upstream. |
+| `git push origin --tags` | Publish annotated tags so releases are visible on GitHub. |
+
+### Tag, stash and release
+
+Mark releases and park work in progress.
+
+| Command | Purpose |
+|---|---|
+| `git tag` | List the tags that already exist in the repository. |
+| `git tag -a v1.0.0 -m "Release 1.0.0"` | Create an annotated tag with author, date and message. |
+| `git tag v1.0.0-light` | Create a lightweight tag: a bare pointer with no metadata. |
+| `git show v1.0.0` | Inspect the tag object and the commit it marks. |
+| `git stash push -m "wip"` | Park uncommitted work and return to a clean tree. |
+| `git stash list` | List parked stash entries in order. |
+| `git stash pop` | Reapply the newest stash and drop it from the list. |
+| `git stash apply stash@{1}` | Reapply an older stash while keeping it stored. |
+
+### Undo and rescue
+
+Choose the safe undo for the state and sharing status.
+
+| Command | Purpose |
+|---|---|
 | `git restore <file>` | Discard an unstaged local change to a file. |
 | `git restore --staged <file>` | Unstage a file while keeping its working-tree edits. |
+| `git reset --soft <commit>` | Move HEAD only; keep the index and working tree. |
+| `git reset --mixed <commit>` | Move HEAD and reset the index; keep the working tree. |
+| `git reset --hard <commit>` | Move HEAD, index and working tree; discards work. |
 | `git revert <commit>` | Create a new commit that safely reverses shared history. |
+| `git reflog` | List where HEAD has been, so lost commits can be recovered. |
+| `git switch -c rescue <sha-from-reflog>` | Recover a detached or reset commit onto a new branch. |
 
 ## Domain 01 — Understand Git and GitHub Basics (25–30%)
 
@@ -84,6 +153,12 @@ Version control · Git areas and states · commands · accounts · GitHub Flow �
 **Deliverable:** A verified Git/Git Bash and GitHub Desktop installation with identity and default-branch configuration
 
 **Tools:** https://git-scm.com/install/, https://desktop.github.com/download/, Git Bash or terminal, Excel evidence workbook
+
+#### Lab workflow
+
+![Lab 01 workflow](courseware/assets/lab-workflows/lab-01-workflow.png)
+
+*Figure 1: Lab 01 workflow — Install Git and open Git Bash → Configure identity and main → Install and sign in to Desktop → Verify tools and record evidence*
 
 #### Detailed procedure
 
@@ -137,6 +212,12 @@ Version control · Git areas and states · commands · accounts · GitHub Flow �
 **Deliverable:** A public northstar-git-lab repository cloned locally with a verified origin remote
 
 **Tools:** GitHub.com, Git Bash or terminal, GitHub Desktop, Markdown, Excel evidence workbook
+
+#### Lab workflow
+
+![Lab 02 workflow](courseware/assets/lab-workflows/lab-02-workflow.png)
+
+*Figure 2: Lab 02 workflow — Create the remote repository → Clone with git clone → Inspect origin and status → Edit and compare CLI with Desktop*
 
 #### Detailed procedure
 
@@ -204,6 +285,12 @@ Repository structure · templates · files · branches · insights
 
 **Tools:** Git Bash or terminal, GitHub Desktop, text editor, GitHub.com, Excel command workbook
 
+#### Lab workflow
+
+![Lab 03 workflow](courseware/assets/lab-workflows/lab-03-workflow.png)
+
+*Figure 3: Lab 03 workflow — Inspect status and diff → Stage files or selected hunks → Commit focused snapshots → Push and verify history*
+
 #### Detailed procedure
 
 1. **Action:** Run git status and classify each file as untracked, modified, staged or unchanged.
@@ -224,23 +311,36 @@ Repository structure · templates · files · branches · insights
 6. **Action:** Create a focused commit with git commit -m followed by an outcome-based message.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 10 of the Excel Evidence Log.
-7. **Action:** Stage notes.txt and use git add -p on a later README change to practise selective hunk staging.
+7. **Action:** Run git cat-file -p HEAD and identify the tree, parent, author and committer lines of the commit object you just created.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 11 of the Excel Evidence Log.
-8. **Action:** Create two more focused commits, then inspect them with git log --oneline --graph --decorate and git show HEAD.
+8. **Action:** Correct the message of that unshared commit with git commit --amend, then compare the old and new commit IDs and explain why amending after pushing is unsafe.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 12 of the Excel Evidence Log.
-9. **Action:** Push the commits and verify the same commit IDs and messages on GitHub and in GitHub Desktop History.
+9. **Action:** Stage notes.txt and use git add -p on a later README change to practise selective hunk staging.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 13 of the Excel Evidence Log.
-10. **Action:** Complete the Excel command log with actual commands, outputs, resulting states and commit URLs.
+10. **Action:** Start a third unrelated edit, run git stash push -m "wip", confirm with git status that the tree is clean, then inspect git stash list.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 14 of the Excel Evidence Log.
+11. **Action:** Run git stash pop, verify the parked edit returns to the working tree and record when stashing is preferable to an unfinished commit.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 15 of the Excel Evidence Log.
+12. **Action:** Create two more focused commits, then inspect them with git log --oneline --graph --decorate and git show HEAD.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 16 of the Excel Evidence Log.
+13. **Action:** Push the commits and verify the same commit IDs and messages on GitHub and in GitHub Desktop History.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 17 of the Excel Evidence Log.
+14. **Action:** Complete the Excel command log with actual commands, outputs, resulting states and commit URLs.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 18 of the Excel Evidence Log.
 
 #### Acceptance criteria
 
 - [ ] Three focused commits exist
 - [ ] Staged content was reviewed
+- [ ] Amend and stash effects are evidenced
 - [ ] History matches locally and remotely
 - [ ] Command log records actual outputs
 
@@ -256,9 +356,15 @@ Repository structure · templates · files · branches · insights
 
 **Scenario:** A navigation improvement must be developed without destabilising the main branch.
 
-**Deliverable:** A feature branch, separate commit history, local merge and readable commit graph
+**Deliverable:** A feature branch, separate commit history, local merge, annotated release tag and readable commit graph
 
-**Tools:** Git Bash or terminal, GitHub Desktop branch visualisation, Excel evidence workbook
+**Tools:** Git Bash or terminal, GitHub Desktop branch visualisation, GitHub Releases, Excel evidence workbook
+
+#### Lab workflow
+
+![Lab 04 workflow](courseware/assets/lab-workflows/lab-04-workflow.png)
+
+*Figure 4: Lab 04 workflow — Create and switch feature branch → Make two feature commits → Switch to main and merge → Tag the release and inspect the graph*
 
 #### Detailed procedure
 
@@ -283,18 +389,28 @@ Repository structure · templates · files · branches · insights
 7. **Action:** Merge feature/navigation into main and classify the result as fast-forward or a merge commit from the output and graph.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 11 of the Excel Evidence Log.
-8. **Action:** Delete the merged local feature branch with git branch -d feature/navigation.
+8. **Action:** Read the merge output and write down what git rebase main would have produced instead, and why rebasing a branch that teammates have already pulled would rewrite shared history.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 12 of the Excel Evidence Log.
-9. **Action:** Push main, compare the graph in GitHub Desktop History and record branch/merge evidence in Excel.
+9. **Action:** Create an annotated release tag with git tag -a v1.0.0 -m "Release 1.0.0", then run git show v1.0.0 and identify the tagger, date and message that a lightweight tag would not carry.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 13 of the Excel Evidence Log.
+10. **Action:** Delete the merged local feature branch with git branch -d feature/navigation.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 14 of the Excel Evidence Log.
+11. **Action:** Push main and the tag with git push origin --tags, then open the tag on GitHub and draft a release from it.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 15 of the Excel Evidence Log.
+12. **Action:** Compare the graph in GitHub Desktop History and record branch, merge, rebase-decision and tag evidence in Excel.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 16 of the Excel Evidence Log.
 
 #### Acceptance criteria
 
 - [ ] Feature work is isolated
 - [ ] Merge result is explained
-- [ ] Graph shows the expected pointers
+- [ ] Rebase safety rule is recorded
+- [ ] Annotated tag exists locally and on GitHub
 - [ ] Merged branch is safely deleted
 
 #### Reflection questions
@@ -312,6 +428,12 @@ Repository structure · templates · files · branches · insights
 **Deliverable:** A synchronised local and remote repository with tracking-branch evidence
 
 **Tools:** Git Bash or terminal, GitHub.com, GitHub Desktop Fetch/Pull/Push controls, Excel workbook
+
+#### Lab workflow
+
+![Lab 05 workflow](courseware/assets/lab-workflows/lab-05-workflow.png)
+
+*Figure 5: Lab 05 workflow — Simulate a remote commit → Fetch and inspect origin/main → Pull with fast-forward only → Push a branch and verify tracking*
 
 #### Detailed procedure
 
@@ -362,9 +484,15 @@ Repository structure · templates · files · branches · insights
 
 **Scenario:** Two contributors changed the same README sentence and Git cannot decide which version to keep.
 
-**Deliverable:** A resolved merge conflict plus a tested restore, unstage and revert decision record
+**Deliverable:** A resolved merge conflict plus a tested restore, unstage, reset, revert and reflog recovery decision record
 
 **Tools:** Git Bash or terminal, GitHub.com, GitHub Desktop conflict helper, text editor, Excel workbook
+
+#### Lab workflow
+
+![Lab 06 workflow](courseware/assets/lab-workflows/lab-06-workflow.png)
+
+*Figure 6: Lab 06 workflow — Create overlapping local and remote edits → Pull to trigger the conflict → Resolve, add and commit → Practise reset, revert and reflog recovery*
 
 #### Detailed procedure
 
@@ -392,18 +520,28 @@ Repository structure · templates · files · branches · insights
 8. **Action:** Create a harmless unstaged edit and practise git restore; stage another harmless edit and practise git restore --staged.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 12 of the Excel Evidence Log.
-9. **Action:** Create and push a harmless commit, then reverse it safely with git revert <commit> and push the revert.
+9. **Action:** On a throwaway branch, make one local commit and undo it with git reset --soft HEAD~1; run git status and record that the change is still staged.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 13 of the Excel Evidence Log.
-10. **Action:** Record the conflict cause, resolution decision and why restore, restore --staged and revert affect different states.
+10. **Action:** Recommit it, then run git reset --hard HEAD~1 on that same throwaway branch and record that both the commit and the working-tree change are gone.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 14 of the Excel Evidence Log.
+11. **Action:** Run git reflog, locate the SHA of the commit you just discarded, and recover it with git switch -c rescue <sha>; confirm the content is back.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 15 of the Excel Evidence Log.
+12. **Action:** Create and push a harmless commit on main, then reverse it safely with git revert <commit> and push the revert.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 16 of the Excel Evidence Log.
+13. **Action:** Record the conflict cause, resolution decision and a comparison of restore, restore --staged, reset --soft, reset --hard, revert and reflog by the state each one changes and whether the history was shared.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 17 of the Excel Evidence Log.
 
 #### Acceptance criteria
 
 - [ ] Conflict markers are removed
 - [ ] Merge completes without lost history
-- [ ] Recovery commands are distinguished
+- [ ] Reset variants are distinguished by effect
+- [ ] A discarded commit is recovered via reflog
 - [ ] Resolution and revert are evidenced
 
 #### Reflection questions
@@ -434,6 +572,12 @@ Issues · pull requests · discussions · notifications · Pages
 **Deliverable:** A linked issue, pushed branch, reviewed pull request, controlled merge and local clean-up
 
 **Tools:** Git Bash, GitHub pull requests, GitHub Desktop, Excel evidence workbook
+
+#### Lab workflow
+
+![Lab 07 workflow](courseware/assets/lab-workflows/lab-07-workflow.png)
+
+*Figure 7: Lab 07 workflow — Create issue and feature branch → Commit and push with upstream → Open linked PR and complete review → Merge, pull main and clean up*
 
 #### Detailed procedure
 
@@ -484,9 +628,15 @@ Issues · pull requests · discussions · notifications · Pages
 
 **Scenario:** Northstar needs structured bug intake, a Q&A area and a lightweight project site.
 
-**Deliverable:** Issue form, triaged issue, Q&A discussion, notification plan and GitHub Pages site
+**Deliverable:** Issue form, triaged and cross-linked issue, Q&A discussion, notification plan and GitHub Pages site
 
-**Tools:** Issues, Discussions, notifications, Gists, Wikis, GitHub Pages, Excel workbook
+**Tools:** Issues, Discussions, GitHub-Flavored Markdown, notifications, Gists, Wikis, GitHub Pages, Excel workbook
+
+#### Lab workflow
+
+![Lab 08 workflow](courseware/assets/lab-workflows/lab-08-workflow.png)
+
+*Figure 8: Lab 08 workflow — Create labels and templates → Open issue and discussion with rich Markdown → Cross-link, mention and enable Pages → Tune notifications and record evidence*
 
 #### Detailed procedure
 
@@ -496,32 +646,54 @@ Issues · pull requests · discussions · notifications · Pages
 2. **Action:** Create an issue template or issue form for reproducible bugs.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 6 of the Excel Evidence Log.
-3. **Action:** Open a sample issue, assign it, label it and add it to a milestone.
+3. **Action:** Open a sample issue whose body uses GitHub-Flavored Markdown deliberately: a heading, bold and italic emphasis, a bulleted and a numbered list, a table, a block quote, a link and an image.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 7 of the Excel Evidence Log.
-4. **Action:** Enable Discussions and open a Q&A discussion with a clear title and accepted-answer plan.
+4. **Action:** Add a fenced code block with a language identifier and confirm the syntax highlighting; add an inline `code` span and a - [ ] task list, then tick one item and observe the progress indicator.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 8 of the Excel Evidence Log.
-5. **Action:** Configure repository watch settings and explain Participating and @mentions notifications.
+5. **Action:** Use a slash command such as /table or /code in a comment field and record what it inserted.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 9 of the Excel Evidence Log.
-6. **Action:** Create a public or secret gist and compare it with a repository Wiki page.
+6. **Action:** Assign the issue, label it and add it to a milestone.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 10 of the Excel Evidence Log.
-7. **Action:** Create docs/index.md on a branch, commit it and publish GitHub Pages from the selected branch/folder.
+7. **Action:** In a comment, cross-link a second issue with #<number>, reference a commit by pasting its seven-character SHA, and confirm both render as autolinked references.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 11 of the Excel Evidence Log.
-8. **Action:** Verify the published Pages URL and record visibility implications.
+8. **Action:** @mention yourself and, if the repository is in an organisation, a team, and explain how mention notifications differ from watching the repository.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 12 of the Excel Evidence Log.
-9. **Action:** Record URLs, screenshots and the object-selection rationale in Excel.
+9. **Action:** Enable Discussions and open a Q&A discussion with a clear title, a category and an accepted-answer plan.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 13 of the Excel Evidence Log.
+10. **Action:** Configure repository watch settings and compare All activity, Participating and @mentions, Custom and Ignore subscriptions.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 14 of the Excel Evidence Log.
+11. **Action:** Create a saved reply for a common triage response and use it once.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 15 of the Excel Evidence Log.
+12. **Action:** Use global search and then a context search inside the repository with a qualifier such as is:issue label:bug, and record how the results differ.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 16 of the Excel Evidence Log.
+13. **Action:** Create a public or secret gist and compare it with a repository Wiki page.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 17 of the Excel Evidence Log.
+14. **Action:** Create docs/index.md on a branch, commit it and publish GitHub Pages from the selected branch/folder.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 18 of the Excel Evidence Log.
+15. **Action:** Verify the published Pages URL and record visibility implications.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 19 of the Excel Evidence Log.
+16. **Action:** Record URLs, screenshots, the rendered Markdown and the object-selection rationale in Excel.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 20 of the Excel Evidence Log.
 
 #### Acceptance criteria
 
 - [ ] Issue is triaged
-- [ ] Discussion is categorised
+- [ ] Markdown features render as intended
+- [ ] Cross-links and @mentions resolve
 - [ ] Notification choice is justified
 - [ ] Pages URL resolves
 
@@ -553,6 +725,12 @@ Actions · Copilot · Codespaces · dev containers · github.dev
 **Deliverable:** A pull-request Actions workflow with successful and failed run evidence
 
 **Tools:** GitHub Actions, YAML, Git Bash, workflow logs, Excel workbook
+
+#### Lab workflow
+
+![Lab 09 workflow](courseware/assets/lab-workflows/lab-09-workflow.png)
+
+*Figure 9: Lab 09 workflow — Create the validation workflow → Push branch and open PR → Diagnose a failed run and fix → Rerun and capture passing logs*
 
 #### Detailed procedure
 
@@ -606,6 +784,12 @@ Actions · Copilot · Codespaces · dev containers · github.dev
 **Deliverable:** A dev-container configuration, environment comparison and verified Copilot-assisted change
 
 **Tools:** Codespaces, dev containers, github.dev, GitHub Copilot or trainer demonstration, Excel workbook
+
+#### Lab workflow
+
+![Lab 10 workflow](courseware/assets/lab-workflows/lab-10-workflow.png)
+
+*Figure 10: Lab 10 workflow — Edit in github.dev → Open Codespace and verify runtime → Use Copilot with human review → Commit verified change and compare tools*
 
 #### Detailed procedure
 
@@ -670,6 +854,12 @@ Projects · views · fields · workflows · milestones · insights
 
 **Tools:** GitHub Projects, issues, milestones, labels, saved replies, Excel workbook
 
+#### Lab workflow
+
+![Lab 11 workflow](courseware/assets/lab-workflows/lab-11-workflow.png)
+
+*Figure 11: Lab 11 workflow — Create Project and fields → Add issues and milestone → Build table, board and roadmap → Automate status and inspect insights*
+
 #### Detailed procedure
 
 1. **Action:** Create a project named CourseTrack Pro Release 1.1.
@@ -732,46 +922,77 @@ Projects · views · fields · workflows · milestones · insights
 
 **Scenario:** The release repository must prevent unsafe changes and surface security findings early.
 
-**Deliverable:** A repository security baseline with access rationale, ruleset design and scanning evidence
+**Deliverable:** A repository security baseline with authentication comparison, access rationale, ruleset design, CODEOWNERS and scanning evidence
 
-**Tools:** Security settings, Dependabot, code scanning, secret scanning concepts, roles, rulesets, Excel workbook
+**Tools:** Authentication settings, PAT and SSH key configuration, security settings, Dependabot, code scanning, secret scanning concepts, roles, rulesets, Excel workbook
+
+#### Lab workflow
+
+![Lab 12 workflow](courseware/assets/lab-workflows/lab-12-workflow.png)
+
+*Figure 12: Lab 12 workflow — Compare authentication methods → Review roles and visibility → Configure ruleset, CODEOWNERS and checks → Compare security controls and evidence*
 
 #### Detailed procedure
 
-1. **Action:** Confirm repository visibility and explain public, private and internal visibility boundaries.
+1. **Action:** Run git remote -v on the training clone and identify whether the remote is HTTPS or SSH, and which credential each protocol requires.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 5 of the Excel Evidence Log.
-2. **Action:** Review collaborator or team roles and apply least-privilege reasoning to sample personas.
+2. **Action:** Create a fine-grained personal access token scoped to the training repository with the minimum permissions, note its expiry, and record why username-and-password authentication is no longer accepted for Git operations.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 6 of the Excel Evidence Log.
-3. **Action:** Design or configure a main-branch ruleset requiring a pull request and status checks.
+3. **Action:** Generate an SSH key with ssh-keygen -t ed25519, add the public key to the GitHub account, verify with ssh -T git@github.com and switch the remote with git remote set-url origin.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 7 of the Excel Evidence Log.
-4. **Action:** Enable the dependency graph and Dependabot alerts where available.
+4. **Action:** Compare classic PAT, fine-grained PAT, SSH key and deploy key on scope, expiry, revocation and best-fit use case, and state where a deploy key is preferable for a CI server. Never record any token or private key in the workbook.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 8 of the Excel Evidence Log.
-5. **Action:** Configure Dependabot version updates using .github/dependabot.yml on a branch and review through a pull request.
+5. **Action:** Review the account's 2FA configuration and compare security keys, TOTP apps, SMS and passkeys on strength and recovery risk.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 9 of the Excel Evidence Log.
-6. **Action:** Enable default code scanning setup or review the instructor demonstration.
+6. **Action:** Confirm repository visibility and explain public, private and internal visibility boundaries.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 10 of the Excel Evidence Log.
-7. **Action:** Review secret-scanning and push-protection behaviour without committing a real secret.
+7. **Action:** Review collaborator or team roles and apply least-privilege reasoning to sample personas using the read, triage, write, maintain and admin levels.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 11 of the Excel Evidence Log.
-8. **Action:** Compare organisation-owned accounts, Enterprise Managed Users and personal accounts.
+8. **Action:** Design or configure a main-branch ruleset requiring a pull request and status checks.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 12 of the Excel Evidence Log.
-9. **Action:** Record control, threat, evidence, owner and residual risk in Excel.
+9. **Action:** Add a CODEOWNERS file that assigns a reviewer to a documentation path and verify that a pull request touching that path requests the owner.
    - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
    - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 13 of the Excel Evidence Log.
+10. **Action:** Add a .gitignore entry for a build or secret path, then demonstrate with git rm --cached why an already-tracked file keeps being committed until it is untracked.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 14 of the Excel Evidence Log.
+11. **Action:** Enable the dependency graph and Dependabot alerts where available, and distinguish alerts, security updates and version updates.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 15 of the Excel Evidence Log.
+12. **Action:** Configure Dependabot version updates using .github/dependabot.yml on a branch and review through a pull request.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 16 of the Excel Evidence Log.
+13. **Action:** Enable default code scanning setup or review the instructor demonstration, and note the difference between default and advanced setup and the push, pull_request and schedule triggers.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 17 of the Excel Evidence Log.
+14. **Action:** Review secret-scanning and push-protection behaviour without committing a real secret.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 18 of the Excel Evidence Log.
+15. **Action:** Add a SECURITY.md file describing how to report a vulnerability, and locate where a security advisory would be raised.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 19 of the Excel Evidence Log.
+16. **Action:** Compare organisation-owned accounts, Enterprise Managed Users and personal accounts.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 20 of the Excel Evidence Log.
+17. **Action:** Record control, threat, evidence, owner and residual risk in Excel.
+   - **Why:** This action produces traceable evidence for the scenario and the mapped GH-900 objective.
+   - **Record:** Enter the result, URL or screenshot reference, completion status, timestamp, and any reviewer note in row 21 of the Excel Evidence Log.
 
 #### Acceptance criteria
 
+- [ ] Authentication methods are compared with a chosen default
 - [ ] Least privilege is justified
-- [ ] Branch rule is documented
+- [ ] Branch rule and CODEOWNERS are documented
 - [ ] Security features are distinguished
-- [ ] No real secret is used
+- [ ] No real secret, token or key is recorded
 
 #### Reflection questions
 
@@ -801,6 +1022,12 @@ Open source · Sponsors · Marketplace · InnerSource · discovery
 **Deliverable:** A fork, upstream remote, contribution branch and community-health evaluation
 
 **Tools:** Forks, Git Bash, pull requests, licences, Sponsors, Marketplace, topics, Excel workbook
+
+#### Lab workflow
+
+![Lab 13 workflow](courseware/assets/lab-workflows/lab-13-workflow.png)
+
+*Figure 13: Lab 13 workflow — Fork and clone the fork → Add upstream and fetch → Branch, commit and push → Open upstream PR and review community health*
 
 #### Detailed procedure
 
@@ -857,6 +1084,12 @@ Open source · Sponsors · Marketplace · InnerSource · discovery
 **Deliverable:** A weighted GH-900 readiness dashboard and two-day revision plan
 
 **Tools:** Official Microsoft practice assessment, Tertiary practice exam, Excel readiness dashboard
+
+#### Lab workflow
+
+![Lab 14 workflow](courseware/assets/lab-workflows/lab-14-workflow.png)
+
+*Figure 14: Lab 14 workflow — Take a timed practice assessment → Enter domain scores → Prioritise weighted gaps → Plan revision and schedule the retest*
 
 #### Detailed procedure
 
